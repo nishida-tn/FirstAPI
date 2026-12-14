@@ -1,16 +1,41 @@
-# This is a sample Python script.
+from typing import List
 
-# Press ⌃R to execute it or replace it with your code.
-# Press Double ⇧ to search everywhere for classes, files, tool windows, actions, and settings.
+from fastapi import FastAPI
+
+tickets = [
+    {
+        "id": 101,
+        "title": "Payment service unavailable",
+        "severity": "critical",
+        "status": "open",
+    },
+    {
+        "id": 102,
+        "title": "Incorrect dashboard layout",
+        "severity": "low",
+        "status": "open",
+    },
+    {
+        "id": 103,
+        "title": "Authentication Failed",
+        "severity": "critical",
+        "status": "closed",
+    }
+]
+
+def get_open_tickets(list_tickets: List[dict]) -> None:
+    for ticket in list_tickets:
+        if ticket["status"] == "open":
+            print(ticket)
+
+def get_critical_tickets(list_tickets: List[dict]) -> None:
+    for ticket in list_tickets:
+        if ticket["severity"] == "critical":
+            print(ticket)
 
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press ⌘F8 to toggle the breakpoint.
+app = FastAPI()
 
-
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
-
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+@app.get("/")
+def read_root():
+    return {"Hello": "World"}
